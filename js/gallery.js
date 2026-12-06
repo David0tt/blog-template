@@ -6,7 +6,9 @@
   var lightbox = document.querySelector('[data-gallery-lightbox]');
   if (!gallery || !lightbox) return;
 
-  var items = Array.from(gallery.querySelectorAll('[data-gallery-item]'));
+  var sourceItems = Array.from(gallery.querySelectorAll('[data-gallery-item]'));
+  var items = sourceItems;
+  var rowElements = [];
   var lightboxImage = lightbox.querySelector('[data-gallery-lightbox-image]');
   var caption = lightbox.querySelector('[data-gallery-lightbox-caption]');
   var closeButton = lightbox.querySelector('[data-gallery-close]');
@@ -45,22 +47,21 @@
     });
   }
 
-  function buildBalancedRows(rowCount, targetHeight, gap) {
+  function buildBalancedRows(rowCount) {
     var rows = Array.from({ length: rowCount }, function () {
-      return { items: [], projectedWidth: 0 };
+      return { items: [], ratioTotal: 0 };
     });
-    var sortedItems = items.slice().sort(function (first, second) {
+    var sortedItems = sourceItems.slice().sort(function (first, second) {
       return getAspectRatio(second) - getAspectRatio(first);
     });
 
     sortedItems.forEach(function (item) {
       var shortestRow = rows.reduce(function (shortest, row) {
-        return row.projectedWidth < shortest.projectedWidth ? row : shortest;
+        return row.ratioTotal < shortest.ratioTotal ? row : shortest;
       });
 
-      if (shortestRow.items.length) shortestRow.projectedWidth += gap;
       shortestRow.items.push(item);
-      shortestRow.projectedWidth += getAspectRatio(item) * targetHeight;
+      shortestRow.ratioTotal += getAspectRatio(item);
     });
 
     return rows.map(function (row) { return row.items; });
@@ -81,7 +82,7 @@
   }
 
   function chooseBalancedRows(availableWidth, targetHeight, gap) {
-    var totalRatio = items.reduce(function (total, item) {
+    var totalRatio = sourceItems.reduce(function (total, item) {
       return total + getAspectRatio(item);
     }, 0);
     var estimatedCount = Math.round(
@@ -93,7 +94,7 @@
     var bestScore = Infinity;
 
     for (var count = minimumCount; count <= maximumCount; count += 1) {
-      var rows = buildBalancedRows(count, targetHeight, gap);
+      var rows = buildBalancedRows(count);
       var score = rowLayoutScore(rows, availableWidth, targetHeight, gap);
       if (score < bestScore) {
         bestRows = rows;
@@ -113,12 +114,30 @@
     var targetHeight = Math.min(220, Math.max(130, availableWidth / 5));
     var rows = chooseBalancedRows(availableWidth, targetHeight, gap);
 
+    // Keep thumbnails mounted when only their dimensions have changed.
+    if (rows.length === rowElements.length && rows.every(function (row, index) {
+      var children = rowElements[index].children;
+      return row.length === children.length && row.every(function (item, position) {
+        return item === children[position];
+      });
+    })) {
+      rows.forEach(function (row, index) {
+        sizeRow(row, rowElements[index], availableWidth, gap);
+      });
+      return;
+    }
+
+    var activeItem = !lightbox.hidden && items[currentIndex];
     items = rows.reduce(function (orderedItems, row) {
       return orderedItems.concat(row);
     }, []);
+    if (activeItem) {
+      currentIndex = items.indexOf(activeItem);
+      updateCaption();
+    }
     var fragment = document.createDocumentFragment();
 
-    rows.forEach(function (row) {
+    rowElements = rows.map(function (row) {
       var rowElement = document.createElement('div');
       rowElement.className = 'gallery-row';
       row.forEach(function (item) {
@@ -127,6 +146,7 @@
       });
       sizeRow(row, rowElement, availableWidth, gap);
       fragment.appendChild(rowElement);
+      return rowElement;
     });
 
     while (gallery.firstChild) gallery.removeChild(gallery.firstChild);
@@ -165,6 +185,10 @@
     var thumbnail = item.querySelector('img');
     lightboxImage.src = item.dataset.galleryFull || thumbnail.currentSrc || thumbnail.src;
     lightboxImage.alt = thumbnail.alt;
+    updateCaption();
+  }
+
+  function updateCaption() {
     caption.textContent = (currentIndex + 1) + ' - ' + items.length;
   }
 
