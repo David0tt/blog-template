@@ -1,8 +1,8 @@
 title: Your Blog
 description: A personal blog.
 author: Your Name
-url: "https://your-username.github.io"
-baseurl: ""
+url: "https://www.david-ott.de"
+baseurl: "/blog-template"
 
 # Styling: 
 # Color scheme: "light", "dark", or "switchable". Switchable follows the
