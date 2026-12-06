@@ -2,6 +2,8 @@
 
 A lightweight personal blog template built with Jekyll. Write in Markdown, customize a few settings, and publish a fast static site, without using bloated JavaScript frameworks.
 
+Explore a live demo here: [View live demo](https://www.david-ott.de/blog-template/)
+
 ## Features
 
 - Responsive, minimalist design with light, dark, and switchable themes
