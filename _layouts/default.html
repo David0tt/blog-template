@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mode="{{ site.theme_mode | default: 'switchable' }}">
+{% include head.html %}
+<body>
+  {% include icon-sprite.html %}
+  {% include nav.html %}
+  {% include search.html %}
+  {% include optimized-content.html html=content %}
+  {% include footer.html %}
+</body>
+</html>

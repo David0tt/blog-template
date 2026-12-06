@@ -1,0 +1,50 @@
+---
+layout: default
+---
+
+{% include intro-header.html type='post' %}
+
+<article class="content post-container post-layout">
+  <div class="post-main">
+    <div class="post-content">
+      {% if page.project and page.image %}
+        {% include responsive-image.html path=page.image alt=page.image_alt class='project-post-image' loading='eager' %}
+      {% endif %}
+      {{ content }}
+    </div>
+
+    {% if page.project and page.links and page.links != empty %}
+      <nav class="card-links project-post-links" aria-label="Project links">
+        {% include project-links.html links=page.links %}
+      </nav>
+    {% endif %}
+
+    {% if page.previous or page.next %}
+    <ul class="pager">
+      {% if page.previous %}<li class="previous"><a href="{{ page.previous.url | relative_url }}">Previous<br><span>{{ page.previous.title }}</span></a></li>{% endif %}
+      {% if page.next %}<li class="next"><a href="{{ page.next.url | relative_url }}">Next<br><span>{{ page.next.title }}</span></a></li>{% endif %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="post-sidebar">
+    <aside class="post-toc" aria-labelledby="post-toc-title" hidden>
+      <nav aria-label="Table of contents">
+        <h2 id="post-toc-title">On this page</h2>
+        <ol class="post-toc-list"></ol>
+      </nav>
+    </aside>
+
+    {% if site.featured-tags %}
+      <aside class="sidebar-container post-featured-tags" aria-label="Featured tags">
+        {% include featured-tags.html %}
+      </aside>
+    {% endif %}
+  </div>
+
+  {% if site.featured-tags %}
+    <aside class="sidebar-container post-featured-tags post-featured-tags-mobile" aria-label="Featured tags">
+      {% include featured-tags.html %}
+    </aside>
+  {% endif %}
+</article>

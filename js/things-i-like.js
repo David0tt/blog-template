@@ -1,0 +1,121 @@
+(() => {
+  const content = document.querySelector('[data-likes-content]');
+  if (!content) return;
+
+  const previewLimit = 5;
+  const groups = [];
+  const elements = [...content.children];
+  let group;
+  for (let i = 0; i < elements.length; i++) {
+    const heading = elements[i];
+    if (!heading.matches('h2')) {
+      group = undefined;
+      continue;
+    }
+    const lists = [];
+    let subheading;
+    let next = i + 1;
+    while (next < elements.length) {
+      const element = elements[next];
+      if (element.matches('ul')) {
+        lists.push({ list: element, subheading });
+      } else if (element.matches('h3') && elements[next + 1]?.matches('ul')) {
+        subheading = element;
+      } else {
+        break;
+      }
+      next++;
+    }
+    if (!lists.length) {
+      group = undefined;
+      continue;
+    }
+    if (!group) {
+      group = [];
+      groups.push(group);
+    }
+    group.push([heading, lists]);
+    i = next - 1;
+  }
+  let active;
+  groups.forEach((group, groupIndex) => {
+    const grid = document.createElement('div');
+    grid.className = 'likes-tiles';
+    group[0][0].before(grid);
+    const cards = group.map(([heading, lists], index) => {
+      const tile = document.createElement('section');
+      tile.className = 'likes-tile';
+      const body = document.createElement('div');
+      body.className = 'likes-tile-body';
+      body.id = `likes-body-${groupIndex}-${index}`;
+      const toggle = document.createElement('button');
+      const mark = document.createElement('span');
+      toggle.type = 'button';
+      toggle.className = 'likes-tile-toggle';
+      toggle.setAttribute('aria-controls', body.id);
+      mark.className = 'likes-tile-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      toggle.append(...heading.childNodes, mark);
+      heading.append(toggle);
+      const previewBlocks = new Set();
+      const overflowRows = [];
+      let rowCount = 0;
+      lists.forEach(({ list, subheading }) => {
+        if (subheading && subheading.parentNode !== body) body.append(subheading);
+        body.append(list);
+        for (const row of list.children) {
+          if (rowCount++ < previewLimit) {
+            previewBlocks.add(list);
+            if (subheading) previewBlocks.add(subheading);
+          } else {
+            overflowRows.push(row);
+          }
+        }
+      });
+      const overflowBlocks = [...body.children].filter((block) => !previewBlocks.has(block));
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'likes-tile-more';
+      more.textContent = `Show ${overflowRows.length} more`;
+      more.setAttribute('aria-controls', body.id);
+      tile.append(heading, body, more);
+      grid.append(tile);
+
+      const card = { tile, toggle, render(open) {
+        tile.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        mark.textContent = open ? '−' : '+';
+        overflowRows.forEach((row) => { row.hidden = !open; });
+        overflowBlocks.forEach((block) => { block.hidden = !open; });
+        more.hidden = open || overflowRows.length === 0;
+      } };
+      toggle.addEventListener('click', () => change(card, active !== card));
+      more.addEventListener('click', () => change(card, true));
+      tile.addEventListener('click', (event) => {
+        if (active !== card && !event.target.closest('a, button') && !window.getSelection()?.toString()) {
+          change(card, true);
+        }
+      });
+      card.render(false);
+      return card;
+    });
+    cards.forEach((card) => { card.originalNext = card.tile.nextElementSibling; });
+  });
+
+  function change(card, open) {
+    if (active) {
+      const { tile, originalNext } = active;
+      active.render(false);
+      if (tile.nextElementSibling !== originalNext) tile.parentNode.insertBefore(tile, originalNext);
+      active = undefined;
+    }
+    if (open) {
+      const { tile } = card;
+      card.render(true);
+      // Move the real DOM node so keyboard order follows the visual order.
+      if (tile.previousElementSibling) tile.parentNode.prepend(tile);
+      active = card;
+    }
+    card.toggle.focus({ preventScroll: true });
+  }
+})();

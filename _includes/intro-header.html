@@ -1,0 +1,34 @@
+{% assign image = page.header-img | default: site.header-img %}
+{% assign optimized_header_image = false %}
+{% if site.data.site_images %}
+  {% assign optimized_header_image = site.data.site_images[image] %}
+  {% if optimized_header_image %}
+    {% assign generated_header_file = site.static_files | where: "path", optimized_header_image.fallback | first %}
+    {% unless generated_header_file %}{% assign optimized_header_image = false %}{% endunless %}
+  {% endif %}
+{% endif %}
+{% assign header_darkening = site.header_image_darkening_percentage | default: 0 | divided_by: 100.0 %}
+<header class="intro-header{% if page.header-style == 'text' %} style-text{% endif %}"{% if image and optimized_header_image == false %} style="background-image:url('{{ image | relative_url }}')"{% endif %}>
+  {% if optimized_header_image %}{% include responsive-image.html path=image alt='' sizes='100vw' loading='eager' fetchpriority='high' class='intro-header-background' decorative=true %}{% endif %}
+  {% if page.header-mask != nil %}<div class="header-mask" style="background:rgba(0,0,0,{{ page.header-mask }})"></div>{% else %}<div class="header-mask" style="background:rgba(0,0,0,{{ header_darkening }})"></div>{% endif %}
+  {% if page.header-img-credit %}
+  <div class="header-img-credit">Image by <a href="//{{ page.header-img-credit-href }}">{{ page.header-img-credit }}</a></div>
+  {% endif %}
+  <div class="content content-narrow{% if include.type == 'post' %} post-header-layout{% endif %}">
+    {% if include.type == 'page' %}
+    <div class="site-heading"{% if include.short %} id="tag-heading"{% endif %}>
+      <h1>{{ page.title | default: site.title }}</h1>
+      <span class="subheading">{{ page.description }}</span>
+    </div>
+    {% else %}
+    <div class="post-heading">
+      <div class="tags">
+        {% for tag in page.tags %}<a class="archive-tag" href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}" title="{{ tag }}">{{ tag }}</a>{% endfor %}
+      </div>
+      <h1>{{ page.title }}</h1>
+      <h2 class="subheading">{{ page.subtitle }}</h2>
+      <span class="meta">Posted by {{ page.author | default: site.author }} on {{ page.date | date: '%B %-d, %Y' }}</span>
+    </div>
+    {% endif %}
+  </div>
+</header>

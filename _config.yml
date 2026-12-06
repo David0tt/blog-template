@@ -1,0 +1,139 @@
+title: Your Blog
+description: A personal blog.
+author: Your Name
+url: "https://your-username.github.io"
+baseurl: ""
+
+# Styling: 
+# Color scheme: "light", "dark", or "switchable". Switchable follows the
+# visitor's system preference initially and shows a persistent header toggle.
+theme_mode: "switchable"
+# Base highlight color for links, buttons, tags, and other highlighted interface elements.
+highlight_color: "#FF8D3E"
+# Percentage of the base color retained in darker and lighter accent variants.
+highlight_strong_percentage: "80%"
+highlight_soft_percentage: "20%"
+# Default background image for page and post headers.
+header-img: "/assets/images/default-site-header1.JPG"
+# Select a color for the area behind the header image to match its average color
+# and prevent flickering on reload. If omitted, highlight_color darkened by 50% is used.
+# header_background_color: "#7e5034"
+# Percentage of black mixed over the header image (0 = unchanged, 100 = black). Can be used to make the headline more readable
+header_image_darkening_percentage: 0
+
+# Social links are displayed in this order. Reorder, add, or remove entries as needed.
+social_links:
+  - label: GitHub
+    url: "https://github.com/your-username"
+    icon: github
+  # - label: GitLab
+  #   url: "https://gitlab.com/your-username"
+  #   icon: gitlab
+  # - label: Stack Overflow
+  #   url: "https://stackoverflow.com/users/your-user-id"
+  #   icon: stack-overflow
+  # - label: X (formerly Twitter)
+  #   url: "https://twitter.com/your-username"
+  #   icon: twitter-x
+  # - label: Threads
+  #   url: "https://www.threads.com/@your-username"
+  #   icon: threads
+  # - label: Facebook
+  #   url: "https://www.facebook.com/your-username"
+  #   icon: facebook
+  - label: Instagram
+    url: "https://www.instagram.com/your-username"
+    icon: instagram
+  # - label: TikTok
+  #   url: "https://www.tiktok.com/@your-username"
+  #   icon: tiktok
+  # - label: LinkedIn
+  #   url: "https://www.linkedin.com/in/your-profile"
+  #   icon: linkedin
+  - label: YouTube
+    url: "https://www.youtube.com/@your-handle"
+    icon: youtube
+  # - label: Twitch
+  #   url: "https://www.twitch.tv/your-username"
+  #   icon: twitch
+  # - label: Reddit
+  #   url: "https://www.reddit.com/user/your-username"
+  #   icon: reddit
+  # - label: Pinterest
+  #   url: "https://www.pinterest.com/your-username"
+  #   icon: pinterest
+  # - label: Medium
+  #   url: "https://medium.com/@your-username"
+  #   icon: medium
+  # - label: Substack
+  #   url: "https://your-publication.substack.com"
+  #   icon: substack
+  # - label: Bluesky
+  #   url: "https://bsky.app/profile/your-handle.bsky.social"
+  #   icon: bluesky
+  - label: Mastodon
+    url: "https://mastodon.social/@your-username"
+    icon: mastodon
+    rel: "me noopener"
+  # - label: Discord
+  #   url: "https://discord.gg/your-invite"
+  #   icon: discord
+  # - label: Telegram
+  #   url: "https://t.me/your-username"
+  #   icon: telegram
+  # International digits only, without +, spaces, or punctuation.
+  # - label: WhatsApp
+  #   url: "https://wa.me/15551234567"
+  #   icon: whatsapp
+  # - label: Google Scholar
+  #   url: "https://scholar.google.com/citations?user=your-scholar-id"
+  #   icon: mortarboard-fill
+  # - label: ORCID
+  #   url: "https://orcid.org/0000-0000-0000-0000"
+  #   icon: person-badge-fill
+  - label: Email
+    url: "mailto:hello@example.com"
+    icon: envelope-fill
+  - label: RSS feed
+    url: "/feed.xml"
+    icon: rss-fill
+    internal: true
+
+# Used by the CV contact button
+email: hello@example.com
+
+# Sidebar
+sidebar: true
+sidebar-avatar: "/assets/images/default-avatar.png"
+sidebar-about-description: "A few words about this blog."
+featured-tags: true
+featured-condition-size: 0
+rss: true
+
+# Optional: adds a linked site credit to the footer.
+github_repository_url: "https://github.com/your-username/your-blog"
+
+
+###############################
+### Technical site settings ###
+###############################
+permalink: pretty
+paginate: 10
+markdown: kramdown
+highlighter: rouge
+plugins:
+  - jekyll-paginate
+
+# New files in _posts automatically use the post layout.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Files used to develop the site should not be copied to the generated site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

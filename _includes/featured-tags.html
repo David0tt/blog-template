@@ -1,0 +1,17 @@
+{% if site.featured-tags %}
+{% assign minimum_count = site.featured-condition-size | default: 0 %}
+<section class="sidebar-featured-tags">
+  <h2><a href="{{ '/archive/' | relative_url }}">Featured tags</a></h2>
+  <div class="tags">
+    {% for topic in site.tags %}
+      {% if topic.last.size <= minimum_count %}{% continue %}{% endif %}
+      {% assign topic_name = topic.first %}
+      {% if page.url == '/archive/' %}
+        <button class="archive-tag" type="button" data-tag="{{ topic_name | escape }}" data-tag-slug="{{ topic_name | slugify }}" aria-pressed="false">{{ topic_name | escape }}</button>
+      {% else %}
+        <a class="archive-tag" href="{{ '/archive/' | relative_url }}?tag={{ topic_name | url_encode }}">{{ topic_name | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

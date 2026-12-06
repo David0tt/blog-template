@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
+  <title id="title">Minimal mountain landscape</title>
+  <desc id="description">A sun above green foreground mountains and distant grey peaks capped with snow.</desc>
+  <rect width="1200" height="600" fill="#2074bd"/>
+  <circle cx="930" cy="145" r="72" fill="#fbbf24"/>
+  <path d="M0 520 300 190l215 250 170-205 505 285v80H0z" fill="#87939a"/>
+  <path d="m212 287 88-97 74 86-29-13-24 23-23-30-29 26-27-18z" fill="#fff"/>
+  <path d="m616 319 69-84 99 56-36-6-22 24-27-31-25 25-29-11z" fill="#fff"/>
+  <path d="M0 555 200 350l180 145 165-130 215 145 170-115 235 150v55H0z" fill="#0f766e"/>
+  <path d="m157 392 43-42 48 46-21-8-15 14-13-20-17 16z" fill="#f8fafc"/>
+  <path d="m502 400 43-35 52 37-23-7-16 14-14-20-17 15z" fill="#f8fafc"/>
+  <path d="m891 424 39-29 47 33-20-6-16 12-12-17-15 12z" fill="#f8fafc"/>
+</svg>

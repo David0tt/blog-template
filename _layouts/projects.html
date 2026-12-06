@@ -1,0 +1,39 @@
+---
+layout: default
+---
+
+{% include intro-header.html type='page' %}
+
+<main class="content page-content{% if site.sidebar %} with-sidebar{% endif %}">
+  <div class="postlist-container">
+    {{ content }}
+
+    <div class="card-grid">
+      {% assign projects = site.posts | where: "project", true | sort: "order", "last" %}
+      {% for project in projects %}
+        {% assign project_url = project.url | relative_url %}
+        <article class="content-card project-card">
+          {% if project.image %}
+            <a class="project-cover" href="{{ project_url }}" aria-label="Read {{ project.title | escape }}">
+              {% include responsive-image.html path=project.image alt=project.image_alt sizes='(max-width: 767px) calc(100vw - 6rem), 400px' %}
+            </a>
+          {% else %}
+            <div class="project-cover" aria-hidden="true"></div>
+          {% endif %}
+          <div class="project-copy">
+            <h2 class="project-title"><a href="{{ project_url }}">{{ project.title | escape }}</a></h2>
+            <p class="project-excerpt">{{ project.excerpt | strip_html | normalize_whitespace | truncatewords: 45 | escape_once }}</p>
+          </div>
+          {% if project.links and project.links != empty %}
+            <div class="card-links">
+              {% include project-links.html links=project.links %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% if site.sidebar %}
+    {% include sidebar.html %}
+  {% endif %}
+</main>

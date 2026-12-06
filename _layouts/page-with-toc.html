@@ -1,0 +1,34 @@
+---
+layout: default
+---
+
+{% include intro-header.html type='page' %}
+
+<main class="content post-container post-layout page-with-toc-layout">
+  <div class="post-main">
+    <div class="post-content">
+      {{ content }}
+    </div>
+  </div>
+
+  <div class="post-sidebar">
+    <aside class="post-toc" aria-labelledby="page-toc-title" hidden>
+      <nav aria-label="Table of contents">
+        <h2 id="page-toc-title">On this page</h2>
+        <ol class="post-toc-list"></ol>
+      </nav>
+    </aside>
+
+    {% if site.featured-tags %}
+      <aside class="sidebar-container post-featured-tags" aria-label="Featured tags">
+        {% include featured-tags.html %}
+      </aside>
+    {% endif %}
+  </div>
+
+  {% if site.featured-tags %}
+    <aside class="sidebar-container post-featured-tags post-featured-tags-mobile" aria-label="Featured tags">
+      {% include featured-tags.html %}
+    </aside>
+  {% endif %}
+</main>

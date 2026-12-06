@@ -1,0 +1,513 @@
+{
+  "/assets/images/default-avatar.png": {
+    "name": "default avatar",
+    "width": 1414,
+    "height": 1836,
+    "fallback": "/assets/generated/images/default-avatar-2b381c7b9a-800.png",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-400.png"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-800.png"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-1200.png"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-1200.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-avatar-2b381c7b9a-1200.png"
+  },
+  "/assets/images/default-site-header1.JPG": {
+    "name": "default site header1",
+    "width": 4608,
+    "height": 1877,
+    "fallback": "/assets/generated/images/default-site-header1-2a8c62bc2f-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header1-2a8c62bc2f-2400.jpg"
+  },
+  "/assets/images/default-site-header2.JPG": {
+    "name": "default site header2",
+    "width": 3836,
+    "height": 1950,
+    "fallback": "/assets/generated/images/default-site-header2-be96f64250-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header2-be96f64250-2400.jpg"
+  },
+  "/assets/images/default-site-header3.JPG": {
+    "name": "default site header3",
+    "width": 3402,
+    "height": 1171,
+    "fallback": "/assets/generated/images/default-site-header3-fbcb2d2bf9-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header3-fbcb2d2bf9-2400.jpg"
+  },
+  "/assets/images/default-site-header4.JPG": {
+    "name": "default site header4",
+    "width": 3402,
+    "height": 1171,
+    "fallback": "/assets/generated/images/default-site-header4-3137909557-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header4-3137909557-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header4-3137909557-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header4-3137909557-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header4-3137909557-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header4-3137909557-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header4-3137909557-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header4-3137909557-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header4-3137909557-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header4-3137909557-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header4-3137909557-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header4-3137909557-2400.jpg"
+  },
+  "/assets/images/example-landscape.svg": {
+    "name": "example landscape",
+    "width": 1200,
+    "height": 600,
+    "fallback": "/assets/generated/images/example-landscape-aa88c9c8c7.svg",
+    "full": "/assets/generated/images/example-landscape-aa88c9c8c7.svg"
+  },
+  "/assets/images/example-mountains.png": {
+    "name": "example mountains",
+    "width": 1774,
+    "height": 887,
+    "fallback": "/assets/generated/images/example-mountains-58da78cac6-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-1200.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-1200.webp"
+      }
+    ],
+    "full": "/assets/generated/images/example-mountains-58da78cac6-1200.jpg"
+  },
+  "/assets/images/gallery_images/default-avatar.png": {
+    "name": "default avatar",
+    "width": 1414,
+    "height": 1836,
+    "fallback": "/assets/generated/images/default-avatar-2b381c7b9a-800.png",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-400.png"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-800.png"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-1200.png"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-avatar-2b381c7b9a-1200.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-avatar-2b381c7b9a-1200.png"
+  },
+  "/assets/images/gallery_images/default-site-header1.JPG": {
+    "name": "default site header1",
+    "width": 4608,
+    "height": 1877,
+    "fallback": "/assets/generated/images/default-site-header1-2a8c62bc2f-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header1-2a8c62bc2f-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header1-2a8c62bc2f-2400.jpg"
+  },
+  "/assets/images/gallery_images/default-site-header2.JPG": {
+    "name": "default site header2",
+    "width": 3836,
+    "height": 1950,
+    "fallback": "/assets/generated/images/default-site-header2-be96f64250-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header2-be96f64250-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header2-be96f64250-2400.jpg"
+  },
+  "/assets/images/gallery_images/default-site-header3.JPG": {
+    "name": "default site header3",
+    "width": 3402,
+    "height": 1171,
+    "fallback": "/assets/generated/images/default-site-header3-fbcb2d2bf9-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1200.jpg"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1800.jpg"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-2400.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1200.webp"
+      },
+      {
+        "width": 1800,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-1800.webp"
+      },
+      {
+        "width": 2400,
+        "path": "/assets/generated/images/default-site-header3-fbcb2d2bf9-2400.webp"
+      }
+    ],
+    "full": "/assets/generated/images/default-site-header3-fbcb2d2bf9-2400.jpg"
+  },
+  "/assets/images/gallery_images/example-landscape.svg": {
+    "name": "example landscape",
+    "width": 1200,
+    "height": 600,
+    "fallback": "/assets/generated/images/example-landscape-aa88c9c8c7.svg",
+    "full": "/assets/generated/images/example-landscape-aa88c9c8c7.svg"
+  },
+  "/assets/images/gallery_images/example-mountains.png": {
+    "name": "example mountains",
+    "width": 1774,
+    "height": 887,
+    "fallback": "/assets/generated/images/example-mountains-58da78cac6-800.jpg",
+    "fallback_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-400.jpg"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-800.jpg"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-1200.jpg"
+      }
+    ],
+    "webp_sources": [
+      {
+        "width": 400,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-400.webp"
+      },
+      {
+        "width": 800,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-800.webp"
+      },
+      {
+        "width": 1200,
+        "path": "/assets/generated/images/example-mountains-58da78cac6-1200.webp"
+      }
+    ],
+    "full": "/assets/generated/images/example-mountains-58da78cac6-1200.jpg"
+  }
+}

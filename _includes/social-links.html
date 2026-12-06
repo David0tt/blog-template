@@ -1,0 +1,7 @@
+<ul class="social-links{% if include.center %} centered{% endif %}">
+  {% for social in site.social_links %}
+  {% assign social_url = social.url %}
+  {% if social.internal %}{% assign social_url = social.url | relative_url %}{% endif %}
+  <li><a{% unless social.internal or social.url contains 'mailto:' %} target="_blank" rel="{{ social.rel | default: 'noopener' }}"{% endunless %} href="{{ social_url }}" aria-label="{{ social.label }}">{% include icon.html name=social.icon %}</a></li>
+  {% endfor %}
+</ul>

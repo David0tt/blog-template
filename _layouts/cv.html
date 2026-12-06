@@ -1,0 +1,24 @@
+---
+layout: default
+---
+
+{% include intro-header.html type='page' %}
+
+<main class="content page-content{% if site.sidebar %} with-sidebar{% endif %}">
+  <div class="postlist-container cv-document">
+    <header class="cv-header">
+      <div>
+        <h2>{{ page.cv_name | default: site.author }}</h2>
+        {% if page.cv_summary %}<p>{{ page.cv_summary }}</p>{% endif %}
+      </div>
+      {% if site.email %}<a class="button-link" href="mailto:{{ site.email }}">Get in touch {% include icon.html name="envelope-fill" %}</a>{% endif %}
+    </header>
+
+    <div class="cv-markdown">
+      {{ content }}
+    </div>
+  </div>
+  {% if site.sidebar %}
+    {% include sidebar.html %}
+  {% endif %}
+</main>

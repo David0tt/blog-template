@@ -1,0 +1,41 @@
+---
+layout: page
+title: Archive
+description: Browse posts by tag.
+hide_sidebar_extras_mobile: true
+---
+
+{% assign sorted_tags = site.tags | sort %}
+<div class="archive" data-archive>
+  <div class="archive-filters" aria-label="Filter posts by tag">
+    <span class="archive-filter-label">Filter by tag:</span>
+    {% for tag in sorted_tags %}<button class="archive-tag" type="button" data-tag="{{ tag[0] | escape }}" data-tag-slug="{{ tag[0] | slugify }}" aria-pressed="false">{{ tag[0] }}</button>{% endfor %}
+    <button class="archive-clear" type="button" hidden>Clear filters</button>
+  </div>
+
+  <div class="archive-groups">
+    {% for tag in sorted_tags %}
+    {% assign posts_by_date = tag[1] | sort: 'date' | reverse %}
+    <section id="{{ tag[0] | slugify }}" class="archive-group">
+      <h2>{{ tag[0] }}</h2>
+      <ul class="archive-posts">
+        {% for post in posts_by_date %}
+        <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section class="archive-results" hidden>
+    <h2>Matching posts</h2>
+    <ul class="archive-posts">
+      {% for post in site.posts %}
+      <li data-post-tags="{{ post.tags | join: '|' | escape }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="archive-empty" hidden>No posts match all selected tags.</p>
+  </section>
+</div>
+
+<script defer src="{{ '/js/archive.js' | relative_url }}"></script>

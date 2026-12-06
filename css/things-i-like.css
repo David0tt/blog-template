@@ -1,0 +1,22 @@
+.likes-content a { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); text-underline-offset: .2em; }
+.likes-tiles { overflow-anchor: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; }
+.likes-tile { min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: .65rem .95rem .8rem; }
+.likes-tile:not(.is-open) { cursor: pointer; }
+.likes-tile:not(.is-open):hover { background: var(--row-alt); }
+.likes-tile.is-open { grid-column: 1 / -1; scroll-margin-block-start: 1rem; }
+.likes-tile h2 { margin: 0; font-size: 1.075rem; line-height: 1.25; }
+.likes-tile h3 { margin: .75rem 0 .2rem; font-size: .95rem; line-height: 1.3; }
+.likes-tile-body > h3:first-child { margin-block-start: .2rem; }
+.likes-tile:not(.is-open) h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.likes-tile-toggle { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; font-weight: 700; cursor: pointer; }
+.likes-tile-mark { color: var(--muted); font-weight: 400; }
+.likes-tile ul { margin: .2rem 0 0; padding-inline-start: 1.2rem; list-style: disc; }
+.likes-tile li { margin: .28rem 0; padding-inline-start: .1rem; overflow-wrap: anywhere; }
+.likes-tile:not(.is-open) li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.likes-tile:not(.is-open) ul { padding-inline-start: .25rem; list-style-position: inside; }
+.likes-tile-more { display: block; min-height: 44px; margin: .15rem 0 0 1.3rem; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .81rem; text-align: left; cursor: pointer; }
+.likes-tile-more:hover { text-decoration: underline; }
+.likes-tile [hidden] { display: none; }
+.likes-tile a:focus-visible, .likes-tile button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+@media (max-width: 850px) { .likes-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .likes-tiles { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+
+{% include intro-header.html type='page' %}
+
+<main class="content page-content{% if page.wide_gallery %} page-content-wide{% endif %}{% if site.sidebar and page.hide_sidebar != true %} with-sidebar{% endif %}{% if page.hide_sidebar_extras_mobile %} hide-sidebar-extras-mobile{% endif %}">
+  <div class="postlist-container">
+    {{ content }}
+  </div>
+  {% if site.sidebar and page.hide_sidebar != true %}
+    {% include sidebar.html %}
+  {% endif %}
+</main>

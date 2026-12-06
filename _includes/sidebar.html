@@ -1,0 +1,15 @@
+<aside class="sidebar-container">
+  {% include featured-tags.html %}
+  <section class="sidebar-about">
+    <h2><a href="{{ '/about/' | relative_url }}">About Me</a></h2>
+    <div class="short-about">
+      {% if site.sidebar-avatar %}
+        <a class="sidebar-about-image" href="{{ '/about/' | relative_url }}" aria-label="About Me">
+          {% include responsive-image.html path=site.sidebar-avatar alt='' sizes='240px' %}
+        </a>
+      {% endif %}
+      <p>{{ site.sidebar-about-description }}</p>
+      {% include social-links.html %}
+    </div>
+  </section>
+</aside>

@@ -1,0 +1,206 @@
+// WARNING: this whole gallery layout code is vibe-coded and not checked, but it looks nice and works as intended :) 
+(function () {
+  'use strict';
+
+  var gallery = document.querySelector('[data-gallery]');
+  var lightbox = document.querySelector('[data-gallery-lightbox]');
+  if (!gallery || !lightbox) return;
+
+  var items = Array.from(gallery.querySelectorAll('[data-gallery-item]'));
+  var lightboxImage = lightbox.querySelector('[data-gallery-lightbox-image]');
+  var caption = lightbox.querySelector('[data-gallery-lightbox-caption]');
+  var closeButton = lightbox.querySelector('[data-gallery-close]');
+  var previousButton = lightbox.querySelector('[data-gallery-previous]');
+  var nextButton = lightbox.querySelector('[data-gallery-next]');
+  var currentIndex = 0;
+  var opener;
+  var galleryWidth = 0;
+  var layoutFrame = 0;
+
+  function getAspectRatio(item) {
+    var width = Number(item.dataset.galleryWidth);
+    var height = Number(item.dataset.galleryHeight);
+    if (width && height) return width / height;
+
+    var image = item.querySelector('img');
+    return image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : 0;
+  }
+
+  function sizeRow(row, rowElement, availableWidth, gap) {
+    var ratioTotal = row.reduce(function (total, item) {
+      return total + getAspectRatio(item);
+    }, 0);
+    var rowWidth = availableWidth - (gap * (row.length - 1));
+    var rowHeight = rowWidth / ratioTotal;
+
+    rowElement.style.gridTemplateColumns = row.map(function (item) {
+      return 'minmax(0, ' + getAspectRatio(item) + 'fr)';
+    }).join(' ');
+    rowElement.style.height = rowHeight + 'px';
+
+    row.forEach(function (item) {
+      item.style.flexBasis = '';
+      item.style.height = '100%';
+      item.style.width = '100%';
+    });
+  }
+
+  function buildBalancedRows(rowCount, targetHeight, gap) {
+    var rows = Array.from({ length: rowCount }, function () {
+      return { items: [], projectedWidth: 0 };
+    });
+    var sortedItems = items.slice().sort(function (first, second) {
+      return getAspectRatio(second) - getAspectRatio(first);
+    });
+
+    sortedItems.forEach(function (item) {
+      var shortestRow = rows.reduce(function (shortest, row) {
+        return row.projectedWidth < shortest.projectedWidth ? row : shortest;
+      });
+
+      if (shortestRow.items.length) shortestRow.projectedWidth += gap;
+      shortestRow.items.push(item);
+      shortestRow.projectedWidth += getAspectRatio(item) * targetHeight;
+    });
+
+    return rows.map(function (row) { return row.items; });
+  }
+
+  function rowHeight(row, availableWidth, gap) {
+    var ratioTotal = row.reduce(function (total, item) {
+      return total + getAspectRatio(item);
+    }, 0);
+    return (availableWidth - (gap * (row.length - 1))) / ratioTotal;
+  }
+
+  function rowLayoutScore(rows, availableWidth, targetHeight, gap) {
+    return rows.reduce(function (score, row) {
+      var scaleDifference = Math.log(rowHeight(row, availableWidth, gap) / targetHeight);
+      return score + (scaleDifference * scaleDifference);
+    }, 0) / rows.length;
+  }
+
+  function chooseBalancedRows(availableWidth, targetHeight, gap) {
+    var totalRatio = items.reduce(function (total, item) {
+      return total + getAspectRatio(item);
+    }, 0);
+    var estimatedCount = Math.round(
+      ((targetHeight * totalRatio) + (gap * items.length)) / (availableWidth + gap)
+    );
+    var minimumCount = Math.max(1, estimatedCount - 1);
+    var maximumCount = Math.min(items.length, estimatedCount + 1);
+    var bestRows;
+    var bestScore = Infinity;
+
+    for (var count = minimumCount; count <= maximumCount; count += 1) {
+      var rows = buildBalancedRows(count, targetHeight, gap);
+      var score = rowLayoutScore(rows, availableWidth, targetHeight, gap);
+      if (score < bestScore) {
+        bestRows = rows;
+        bestScore = score;
+      }
+    }
+
+    return bestRows;
+  }
+
+  function layoutGallery() {
+    var availableWidth = gallery.getBoundingClientRect().width;
+    if (!availableWidth || items.some(function (item) { return !getAspectRatio(item); })) return;
+
+    var styles = window.getComputedStyle(gallery);
+    var gap = parseFloat(styles.columnGap) || 0;
+    var targetHeight = Math.min(220, Math.max(130, availableWidth / 5));
+    var rows = chooseBalancedRows(availableWidth, targetHeight, gap);
+
+    items = rows.reduce(function (orderedItems, row) {
+      return orderedItems.concat(row);
+    }, []);
+    var fragment = document.createDocumentFragment();
+
+    rows.forEach(function (row) {
+      var rowElement = document.createElement('div');
+      rowElement.className = 'gallery-row';
+      row.forEach(function (item) {
+        item.dataset.galleryIndex = items.indexOf(item);
+        rowElement.appendChild(item);
+      });
+      sizeRow(row, rowElement, availableWidth, gap);
+      fragment.appendChild(rowElement);
+    });
+
+    while (gallery.firstChild) gallery.removeChild(gallery.firstChild);
+    gallery.appendChild(fragment);
+  }
+
+  function scheduleGalleryLayout() {
+    if (layoutFrame) window.cancelAnimationFrame(layoutFrame);
+    layoutFrame = window.requestAnimationFrame(function () {
+      layoutFrame = 0;
+      layoutGallery();
+    });
+  }
+
+  items.forEach(function (item) {
+    var image = item.querySelector('img');
+    if (!image.complete) image.addEventListener('load', scheduleGalleryLayout);
+  });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function (entries) {
+      var observedWidth = entries[0].contentRect.width;
+      if (Math.abs(observedWidth - galleryWidth) < .25) return;
+      galleryWidth = observedWidth;
+      scheduleGalleryLayout();
+    }).observe(gallery);
+  } else {
+    window.addEventListener('resize', scheduleGalleryLayout);
+  }
+
+  layoutGallery();
+
+  function showImage(index) {
+    currentIndex = (index + items.length) % items.length;
+    var item = items[currentIndex];
+    var thumbnail = item.querySelector('img');
+    lightboxImage.src = item.dataset.galleryFull || thumbnail.currentSrc || thumbnail.src;
+    lightboxImage.alt = thumbnail.alt;
+    caption.textContent = (currentIndex + 1) + ' - ' + items.length;
+  }
+
+  function openLightbox(index, button) {
+    opener = button;
+    showImage(index);
+    lightbox.hidden = false;
+    document.body.classList.add('gallery-is-open');
+    closeButton.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.classList.remove('gallery-is-open');
+    lightboxImage.src = '';
+    if (opener) opener.focus();
+  }
+
+  items.forEach(function (item) {
+    item.addEventListener('click', function () {
+      openLightbox(items.indexOf(item), item);
+    });
+  });
+
+  closeButton.addEventListener('click', closeLightbox);
+  previousButton.addEventListener('click', function () { showImage(currentIndex - 1); });
+  nextButton.addEventListener('click', function () { showImage(currentIndex + 1); });
+
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
+    if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+  });
+}());

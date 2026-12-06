@@ -1,0 +1,28 @@
+---
+layout: page
+description: "Some witty subtitle"
+---
+
+{% for entry in paginator.posts %}
+  <article class="post-preview">
+    <a href="{{ entry.url | relative_url }}">
+      <h2 class="post-title">{{ entry.title }}</h2>
+      {% if entry.subtitle %}<h3 class="post-subtitle">{{ entry.subtitle }}</h3>{% endif %}
+      <div class="post-content-preview">{{ entry.content | strip_html | truncate: 300 }}</div>
+    </a>
+    <p class="post-meta">Posted by {{ entry.author | default: site.author }} on {{ entry.date | date: '%B %-d, %Y' }}</p>
+  </article>
+{% endfor %}
+
+{% if paginator.previous_page_path or paginator.next_page_path %}
+  <nav aria-label="Post pages">
+    <ul class="pager">
+      {% if paginator.previous_page_path %}
+        <li class="previous"><a href="{{ paginator.previous_page_path | relative_url }}" rel="prev">&larr; Newer Posts</a></li>
+      {% endif %}
+      {% if paginator.next_page_path %}
+        <li class="next"><a href="{{ paginator.next_page_path | relative_url }}" rel="next">Older Posts &rarr;</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

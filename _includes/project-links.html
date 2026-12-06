@@ -1,0 +1,3 @@
+{% for link in include.links %}
+  <a href="{{ link.url | escape }}">{% if link.icon %}{% include icon.html name=link.icon %} {% endif %}{{ link.label | escape }}</a>
+{% endfor %}
