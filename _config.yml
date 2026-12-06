@@ -1,8 +1,8 @@
 title: Your Blog
 description: A personal blog.
 author: Your Name
-url: "https://www.david-ott.de"
-baseurl: "/blog-template"
+url: "https://www.david-ott.de"   # TODO: replace this with your website
+baseurl: "/blog-template"         # TODO: replace this for your website, or use ""
 
 # Styling: 
 # Color scheme: "light", "dark", or "switchable". Switchable follows the
