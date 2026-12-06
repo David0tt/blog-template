@@ -7,7 +7,7 @@ permalink: /things-i-like/
 ## Books
 
 - **A book I like:** A short description of it.
-- **Another good book:**: What it is a bout and why it is good.
+- **Another good book:** What it is about and why it is good.
 
 ## Tools & technology
 
