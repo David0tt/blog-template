@@ -3,6 +3,7 @@
   if (!content) return;
 
   const previewLimit = 5;
+  const mobile = window.matchMedia('(max-width: 767px)');
   const groups = [];
   const elements = [...content.children];
   let group;
@@ -102,7 +103,28 @@
     cards.forEach((card) => { card.originalNext = card.tile.nextElementSibling; });
   });
 
+  function position(card) {
+    const { tile, originalNext } = card;
+    if (mobile.matches) {
+      if (tile.nextElementSibling !== originalNext) tile.parentNode.insertBefore(tile, originalNext);
+    } else if (tile.previousElementSibling) {
+      // Move the real DOM node so keyboard order follows the visual order.
+      tile.parentNode.prepend(tile);
+    }
+  }
+
+  mobile.addEventListener('change', () => {
+    if (!active) return;
+    const focused = document.activeElement;
+    position(active);
+    if (active.tile.contains(focused)) focused.focus({ preventScroll: true });
+  });
+
   function change(card, open) {
+    // Closing an earlier tile can move the newly selected heading upward.
+    const keepInView = mobile.matches && open && active && active !== card &&
+      (active.tile.compareDocumentPosition(card.tile) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const top = keepInView ? card.toggle.getBoundingClientRect().top : 0;
     if (active) {
       const { tile, originalNext } = active;
       active.render(false);
@@ -110,12 +132,11 @@
       active = undefined;
     }
     if (open) {
-      const { tile } = card;
       card.render(true);
-      // Move the real DOM node so keyboard order follows the visual order.
-      if (tile.previousElementSibling) tile.parentNode.prepend(tile);
+      position(card);
       active = card;
     }
+    if (keepInView) window.scrollBy({ top: card.toggle.getBoundingClientRect().top - top, behavior: 'instant' });
     card.toggle.focus({ preventScroll: true });
   }
 })();

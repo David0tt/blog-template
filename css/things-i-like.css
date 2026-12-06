@@ -19,4 +19,4 @@
 .likes-tile [hidden] { display: none; }
 .likes-tile a:focus-visible, .likes-tile button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
 @media (max-width: 850px) { .likes-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 550px) { .likes-tiles { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .likes-tiles { grid-template-columns: minmax(0, 1fr); } }

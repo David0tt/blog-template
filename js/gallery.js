@@ -16,6 +16,7 @@
   var nextButton = lightbox.querySelector('[data-gallery-next]');
   var currentIndex = 0;
   var opener;
+  var swipeStart;
   var galleryWidth = 0;
   var layoutFrame = 0;
 
@@ -201,6 +202,7 @@
   }
 
   function closeLightbox() {
+    swipeStart = undefined;
     lightbox.hidden = true;
     document.body.classList.remove('gallery-is-open');
     lightboxImage.src = '';
@@ -216,6 +218,31 @@
   closeButton.addEventListener('click', closeLightbox);
   previousButton.addEventListener('click', function () { showImage(currentIndex - 1); });
   nextButton.addEventListener('click', function () { showImage(currentIndex + 1); });
+
+  lightbox.addEventListener('touchstart', function (event) {
+    swipeStart = undefined;
+    if (event.touches.length !== 1 || event.target.closest('button')) return;
+    swipeStart = event.changedTouches[0];
+  }, { passive: true });
+
+  lightbox.addEventListener('touchcancel', function () { swipeStart = undefined; });
+
+  lightbox.addEventListener('touchend', function (event) {
+    if (!swipeStart) return;
+    var start = swipeStart;
+    swipeStart = undefined;
+    var end = Array.from(event.changedTouches).find(function (touch) {
+      return touch.identifier === start.identifier;
+    });
+    if (!end || event.touches.length) return;
+
+    var dx = end.clientX - start.clientX;
+    var dy = end.clientY - start.clientY;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    // A swipe on the backdrop should navigate, not trigger a backdrop click.
+    if (event.cancelable) event.preventDefault();
+    showImage(currentIndex + (dx < 0 ? 1 : -1));
+  }, { passive: false });
 
   lightbox.addEventListener('click', function (event) {
     if (event.target === lightbox) closeLightbox();

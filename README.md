@@ -2,7 +2,7 @@
 
 A lightweight personal blog template built with Jekyll. Write in Markdown, customize a few settings, and publish a fast static site, without using bloated JavaScript frameworks.
 
-Explore a live demo here: [View live demo](https://www.david-ott.de/blog-template/)
+[Live demo](https://www.david-ott.de/blog-template/) · [Template repository](https://github.com/David0tt/blog-template)
 
 ## Features
 
@@ -34,13 +34,13 @@ gem install bundler
 With Ruby and Bundler installed, run:
 
 ```sh
-git clone git@github.com:David0tt/david0tt.github.io.git # Clone this repository
-cd david0tt.github.io
+git clone https://github.com/David0tt/blog-template.git
+cd blog-template
 bundle install
 bundle exec jekyll serve
 ```
 
-Open <http://localhost:4000>.
+Open <http://localhost:4000/blog-template/> with the bundled `baseurl`, or <http://localhost:4000/> if you set `baseurl` to `""`.
 
 ## Write a post
 
@@ -110,10 +110,6 @@ Supported formats are JPEG, PNG, WebP, AVIF, GIF, and SVG. If generated variants
 Push the repository to GitHub, set `url` and (if needed) `baseurl` in `_config.yml`, then enable **Settings -> Pages -> Deploy from a branch** and select the branch and `/(root)` folder.
 
 GitHub Pages does not run the optional image optimization script, so commit its generated output before publishing.
-
-## A note on branches
-
-This repo has two branches: `main` contains the blog template and `david_otts_blog` contains my personal blog. If you are using this template, please start from the main branch.
 
 ## License
 
