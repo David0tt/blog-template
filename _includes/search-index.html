@@ -1,0 +1,19 @@
+{%- assign entries = site.posts | concat: site.html_pages | uniq: 'url' -%}
+{%- assign separator = '' -%}
+[
+{%- for entry in entries -%}
+  {%- if entry.search == false or entry.url == '/404.html' -%}{%- continue -%}{%- endif -%}
+  {%- assign title = entry.title | default: entry.url -%}
+  {{ separator }}
+  {
+    "title": {{ title | append: '' | jsonify }},
+    "url": {{ entry.url | relative_url | jsonify }}
+    {%- if entry.collection == 'posts' -%}
+      {%- capture post_text %}{{ entry.subtitle }} {{ entry.content }}{% endcapture -%}
+      ,"content": {{ post_text | strip_html | normalize_whitespace | jsonify }},
+      "tags": {{ entry.tags | jsonify }}
+    {%- endif -%}
+  }
+  {%- assign separator = ',' -%}
+{%- endfor -%}
+]

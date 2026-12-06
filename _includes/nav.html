@@ -8,7 +8,7 @@
       {% for item in site.data.navigation %}
       <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}
-      <li><button class="search-toggle" type="button" aria-label="Search posts" aria-controls="site-search">⌕</button></li>
+      <li><button class="search-toggle" type="button" aria-label="Search the site" aria-controls="site-search">⌕</button></li>
       {% if site.theme_mode == nil or site.theme_mode == 'switchable' %}
       <li>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">

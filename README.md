@@ -55,6 +55,7 @@ Edit `_data/navigation.yml` to add, remove, or reorder navigation links.
 - Edit `_data/navigation.yml` to add, remove, or reorder navigation links.
 - Replace the example content in `about.md`, `cv.md`, and `things-i-like.md`.
 - Add gallery images to `assets/images/gallery_images`.
+- Jekyll pages and posts are searchable by default. Set `search: false` in front matter to omit a direct result.
 - To list a blog post on `/projects/`, add `project: true` to its front matter. The project card links to the full post and uses the opening paragraph as its preview. The post still appears in the normal blog feed.
 
   ```yaml
