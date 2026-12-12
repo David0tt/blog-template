@@ -49,11 +49,10 @@ p { margin: 0 0 1.5em; }
 .site-heading { text-align: center; }
 .site-heading h1 { font-size: clamp(2.6rem, 8vw, 5rem); margin: 0; }
 .site-heading .subheading, .post-heading .subheading { display: block; font-size: 1.2rem; font-weight: 400; margin-top: .75rem; }
-.post-heading h1 { font-size: clamp(2.25rem, 6vw, 4rem); margin: 0; }
+.post-heading h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.15; margin: 0; }
 .post-heading .meta { display: block; font-style: italic; margin-top: 1.25rem; opacity: .9; }
 .post-heading .tags .archive-tag { background: transparent; color: #fff; margin-right: .45rem; }
-.post-header-layout { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr) 240px; max-width: 1200px; }
-.post-header-layout .post-heading { grid-column: 1; }
+.post-header-layout { max-width: 1200px; }
 .header-img-credit { bottom: .75rem; font-size: .8rem; position: absolute; right: 1rem; z-index: 1; }
 .header-img-credit a { color: inherit; }
 
@@ -134,7 +133,7 @@ body.gallery-is-open { overflow: hidden; }
 .post-preview { border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
 .post-preview > a { color: var(--ink); text-decoration: none; }
 .post-preview > a:hover { color: var(--accent); }
-.post-title { font-size: 1.8rem; margin: 0 0 .35rem; }
+.post-title { font-size: 1.8rem; line-height: 1.25; margin: 0 0 .35rem; }
 .post-subtitle { color: var(--muted); font-size: 1.15rem; font-weight: 400; margin: 0; }
 .post-content-preview { color: var(--muted); font-size: .95rem; margin-top: .85rem; }
 .post-meta { color: var(--muted); font-size: .9rem; font-style: italic; margin: .8rem 0 0; }
@@ -268,7 +267,6 @@ footer .copyright { color: var(--muted); font-size: .9rem; margin: 1rem 0 0; tex
   .site-links li, .site-links a, .search-toggle, .theme-toggle { width: 100%; }
   .search-toggle, .theme-toggle { padding: .7rem 1rem; text-align: left; }
   .site-heading, .post-heading { padding: 4rem 0 3rem; }
-  .post-header-layout { display: block; }
   .with-sidebar { display: block; }
   .card-grid { grid-template-columns: 1fr; }
   .gallery-lightbox { padding: 4.5rem .75rem 5.5rem; }
