@@ -126,7 +126,7 @@ body.gallery-is-open { overflow: hidden; }
 .sidebar-container h2 { color: var(--ink); font-size: .75rem; font-weight: 800; letter-spacing: .08em; margin: 0 0 1rem; text-transform: uppercase; }
 .sidebar-container h2 a { color: inherit; text-decoration: none; }
 .sidebar-container h2 a:hover, .sidebar-container h2 a:focus-visible { color: var(--accent-strong); text-decoration: underline; text-underline-offset: .2em; }
-.sidebar-about-image { display: block; margin: 0 0 1rem; }
+.sidebar-about-image { display: block; margin: 0 0 1rem; max-width: 220px; }
 .sidebar-about-image picture { display: block; }
 .short-about img { border-radius: 0; display: block; height: auto; max-width: 100%; width: 100%; }
 .sidebar-container .tags .archive-tag { margin: 0 .3rem .45rem 0; }
@@ -154,9 +154,11 @@ body.gallery-is-open { overflow: hidden; }
 .post-container th, .post-container td { border: 1px solid var(--border); padding: .55rem .8rem; }
 .post-container th { background: var(--wash); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .post-container tr:nth-child(even) { background: var(--row-alt); }
+/* Monospace glyphs look larger than the surrounding serif text at the same size. */
+.post-container code, .post-container pre { font-size: .8em; }
 .post-container code { background: var(--wash); border-radius: 3px; color: var(--code-ink); padding: .12em .32em; }
 .post-container pre { background: #101112; border-radius: 6px; color: #f2f2f2; overflow-x: auto; padding: 1rem; }
-.post-container pre code { background: none; color: inherit; padding: 0; }
+.post-container pre code { background: none; color: inherit; font-size: inherit; padding: 0; }
 .highlight { background: #101112; border-radius: 6px; color: #f2f2f2; margin: 1.5rem 0; }
 .highlight pre { margin: 0; }
 
