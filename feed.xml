@@ -19,7 +19,8 @@ layout: null
       <link>{{ canonical_url }}</link>
       <title>{{ entry.title | xml_escape }}</title>
       <pubDate>{{ entry.date | date_to_rfc822 }}</pubDate>
-      <description>{{ entry.content | xml_escape }}</description>
+      {%- capture feed_content %}{% include optimized-content.html html=entry.content absolute_urls=true %}{% endcapture %}
+      <description>{{ feed_content | strip | xml_escape }}</description>
       {%- for topic in topics %}
       <category>{{ topic | xml_escape }}</category>
       {%- endfor %}

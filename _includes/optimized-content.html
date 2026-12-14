@@ -3,12 +3,17 @@
   upgrades those elements to the same responsive markup produced by
   responsive-image.html when generated derivatives are available.
 
-  Images that are not in site_images.json, or whose generated files are
-  missing, are returned unchanged.
+  Resolve /assets/images/ URLs against the site's baseurl and upgrade them
+  to responsive images when generated files are available. Feed entries use
+  absolute URLs for their original images.
 {% endcomment %}
 
 {% assign content_parts = include.html | split: '<img' %}
 {% assign default_sizes = '(max-width: 767px) calc(100vw - 3rem), 760px' %}
+{% assign image_directory = '/assets/images/' %}
+{% assign image_directory_length = image_directory | size %}
+{% assign published_image_directory = image_directory | relative_url %}
+{% assign published_image_directory_length = published_image_directory | size %}
 
 {% capture optimized_content %}
   {{ content_parts[0] }}
@@ -22,26 +27,28 @@
       | remove_first: '>' %}
 
     {% comment %}Read the image URL while remembering its quote style.{% endcomment %}
-    {% assign source_path = false %}
-    {% assign source_quote = false %}
+    {% assign source_path = '' %}
     {% if image_attributes contains 'src="' %}
       {% assign source_path = image_attributes | split: 'src="' | last | split: '"' | first %}
-      {% assign source_quote = 'double' %}
+      {% assign source_quote = '"' %}
     {% elsif image_attributes contains "src='" %}
       {% assign source_path = image_attributes | split: "src='" | last | split: "'" | first %}
-      {% assign source_quote = 'single' %}
+      {% assign source_quote = "'" %}
     {% endif %}
 
-    {% comment %}Look up the source path directly in the generated manifest.{% endcomment %}
-    {% assign responsive_image = false %}
-    {% if source_path and site.data.site_images %}
-      {% assign responsive_image = site.data.site_images[source_path] %}
+    {% comment %}Accept both plain paths and paths already prefixed by relative_url.{% endcomment %}
+    {% assign local_image_path = false %}
+    {% assign source_directory = source_path | slice: 0, image_directory_length %}
+    {% assign published_source_directory = source_path | slice: 0, published_image_directory_length %}
+    {% if published_source_directory == published_image_directory %}
+      {% assign local_image_path = source_path | replace_first: published_image_directory, image_directory %}
+    {% elsif source_directory == image_directory %}
+      {% assign local_image_path = source_path %}
+    {% endif %}
 
-      {% comment %}Also support sites published below a configured baseurl.{% endcomment %}
-      {% if responsive_image == nil and site.baseurl and site.baseurl != '' %}
-        {% assign source_path_without_baseurl = source_path | remove_first: site.baseurl %}
-        {% assign responsive_image = site.data.site_images[source_path_without_baseurl] %}
-      {% endif %}
+    {% assign responsive_image = false %}
+    {% if local_image_path and site.data.site_images and include.absolute_urls != true %}
+      {% assign responsive_image = site.data.site_images[local_image_path] %}
 
       {% comment %}A stale manifest must never point the page at a missing file.{% endcomment %}
       {% if responsive_image %}
@@ -54,20 +61,21 @@
       {% endif %}
     {% endif %}
 
-    {% if responsive_image %}
-      {% comment %}Replace src but preserve alt, title, class, and custom attributes.{% endcomment %}
-      {% assign generated_url = responsive_image.fallback | relative_url %}
-      {% if source_quote == 'double' %}
-        {% capture original_source %}src="{{ source_path }}"{% endcapture %}
-        {% capture generated_source %}src="{{ generated_url }}"{% endcapture %}
+    {% if local_image_path %}
+      {% if responsive_image %}
+        {% assign image_url = responsive_image.fallback | relative_url %}
+      {% elsif include.absolute_urls == true %}
+        {% assign image_url = local_image_path | absolute_url %}
       {% else %}
-        {% capture original_source %}src='{{ source_path }}'{% endcapture %}
-        {% capture generated_source %}src='{{ generated_url }}'{% endcapture %}
+        {% assign image_url = local_image_path | relative_url %}
       {% endif %}
+      {% capture original_source %}src={{ source_quote }}{{ source_path }}{{ source_quote }}{% endcapture %}
+      {% capture resolved_source %}src={{ source_quote }}{{ image_url }}{{ source_quote }}{% endcapture %}
+      {% assign image_attributes = image_attributes | replace_first: original_source, resolved_source %}
+    {% endif %}
 
-      {% assign responsive_attributes = image_attributes
-        | replace: original_source, generated_source
-        | strip %}
+    {% if responsive_image %}
+      {% assign responsive_attributes = image_attributes | strip %}
 
       {% comment %}Remove Kramdown's XHTML slash before adding more attributes.{% endcomment %}
       {% assign last_character = responsive_attributes | slice: -1, 1 %}

@@ -68,7 +68,7 @@ p { margin: 0 0 1.5em; }
 .project-card { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
 .project-cover { aspect-ratio: 16 / 9; background: var(--wash); border-radius: 4px; display: block; min-width: 0; position: relative; }
 .project-cover picture, .project-cover img { border-radius: inherit; display: block; height: 100%; inset: 0; position: absolute; width: 100%; }
-.project-cover img { object-fit: contain; }
+.project-cover img { object-fit: cover; }
 .project-copy { display: grid; gap: .45rem; min-width: 0; }
 .project-card .project-title, .project-card .project-excerpt { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .project-title { line-height: 1.25; }
