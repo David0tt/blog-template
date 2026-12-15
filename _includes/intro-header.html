@@ -8,7 +8,7 @@
   {% endif %}
 {% endif %}
 {% assign header_darkening = site.header_image_darkening_percentage | default: 0 | divided_by: 100.0 %}
-<header class="intro-header{% if page.header-style == 'text' %} style-text{% endif %}"{% if image and optimized_header_image == false %} style="background-image:url('{{ image | relative_url }}')"{% endif %}>
+<header class="intro-header{% if page.header-style == 'text' %} style-text{% endif %}"{% if include.type == 'post' %} id="post-start"{% endif %}{% if image and optimized_header_image == false %} style="background-image:url('{{ image | relative_url }}')"{% endif %}>
   {% if optimized_header_image %}{% include responsive-image.html path=image alt='' sizes='100vw' loading='eager' fetchpriority='high' class='intro-header-background' decorative=true %}{% endif %}
   {% if page.header-mask != nil %}<div class="header-mask" style="background:rgba(0,0,0,{{ page.header-mask }})"></div>{% else %}<div class="header-mask" style="background:rgba(0,0,0,{{ header_darkening }})"></div>{% endif %}
   {% if page.header-img-credit %}

@@ -1,0 +1,20 @@
+<dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Image viewer">
+  <button class="gallery-close" type="button" data-gallery-close aria-label="Close image viewer" autofocus>
+    {% include icon.html name='x-lg' %}
+  </button>
+  <button class="gallery-previous" type="button" data-gallery-previous aria-label="Previous image">
+    {% include icon.html name='chevron-left' %}
+  </button>
+  <figure class="gallery-lightbox-figure">
+    <img data-gallery-lightbox-image alt="">
+    <figcaption>
+      <span data-gallery-lightbox-caption aria-live="polite"></span>
+      <a class="gallery-original" data-gallery-original-link target="_blank" rel="noopener" aria-label="Open original image in a new tab" hidden>Open original</a>
+    </figcaption>
+  </figure>
+  <button class="gallery-next" type="button" data-gallery-next aria-label="Next image">
+    {% include icon.html name='chevron-right' %}
+  </button>
+</dialog>
+
+<script defer src="{{ '/js/gallery.js' | relative_url }}"></script>

@@ -31,7 +31,9 @@ layout: default
     <aside class="post-toc" aria-labelledby="post-toc-title" hidden>
       <nav aria-label="Table of contents">
         <h2 id="post-toc-title">On this page</h2>
-        <ol class="post-toc-list"></ol>
+        <ol class="post-toc-list">
+          <li><a href="#post-start">{{ page.title | strip_html | escape }}</a></li>
+        </ol>
       </nav>
     </aside>
 
@@ -48,3 +50,5 @@ layout: default
     </aside>
   {% endif %}
 </article>
+
+{% if page.gallery %}{% include gallery-lightbox.html %}{% endif %}

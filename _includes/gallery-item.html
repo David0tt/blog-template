@@ -1,0 +1,16 @@
+{%- assign gallery_image = site.data.site_images[include.path] -%}
+{%- assign gallery_preview = include.path -%}
+{%- if gallery_image.full -%}
+  {%- assign gallery_preview_file = site.static_files | where: 'path', gallery_image.full | first -%}
+  {%- if gallery_preview_file -%}
+    {%- assign gallery_preview = gallery_image.full -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign gallery_original = include.path | relative_url -%}
+{%- assign gallery_href = gallery_original -%}
+{%- if include.absolute_link -%}
+  {%- assign gallery_href = include.path | absolute_url -%}
+{%- endif -%}
+<a class="gallery-item" data-gallery-item href="{{ gallery_href | escape }}" data-gallery-full="{{ gallery_preview | relative_url | escape }}" data-gallery-original="{{ gallery_original | escape }}">
+  <img src="{{ gallery_original }}" alt="{{ include.alt | escape }}"{% if include.sizes %} sizes="{{ include.sizes | escape }}"{% endif %} loading="lazy" decoding="async">
+</a>
