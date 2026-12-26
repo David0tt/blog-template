@@ -84,6 +84,102 @@
     if (headings.length) tableOfContents.hidden = false;
   }
 
+  // An alternative for JavaScript footnote previews would be CSS-only previews.
+  // The could copy each rendered note beside its reference at
+  // build time. They would work without JavaScript, at the cost of larger HTML
+  // and fewer options for positioning and Escape dismissal.
+  var activeFootnote;
+
+  function hideFootnote() {
+    if (!activeFootnote) return;
+    activeFootnote.tooltip.hidden = true;
+    activeFootnote = null;
+  }
+
+  function positionFootnote() {
+    if (!activeFootnote) return;
+    var reference = activeFootnote.reference;
+    var tooltip = activeFootnote.tooltip;
+    var bounds = reference.getBoundingClientRect();
+    var viewport = document.documentElement;
+    var margin = 8;
+    if (bounds.bottom <= 0 || bounds.top >= viewport.clientHeight) {
+      hideFootnote();
+      return;
+    }
+
+    tooltip.style.maxHeight = '';
+    var spaceBelow = viewport.clientHeight - bounds.bottom - margin;
+    var spaceAbove = bounds.top - margin;
+    var above = spaceBelow < tooltip.offsetHeight && spaceAbove > spaceBelow;
+    tooltip.style.maxHeight = (above ? spaceAbove : spaceBelow) + 'px';
+    tooltip.style.top = (above ? bounds.top - tooltip.offsetHeight : bounds.bottom) + 'px';
+    tooltip.style.left = Math.max(margin, Math.min(bounds.left, viewport.clientWidth - tooltip.offsetWidth - margin)) + 'px';
+  }
+
+  var footnoteReferences = document.querySelectorAll('a.footnote[href^="#"]');
+  footnoteReferences.forEach(function (reference, index) {
+    var fragment = reference.hash.slice(1);
+    var note = document.getElementById(fragment);
+    if (!note) {
+      try { note = document.getElementById(decodeURIComponent(fragment)); } catch (error) { return; }
+    }
+    if (!note || !note.closest('.footnotes')) return;
+
+    var copy = note.cloneNode(true);
+    copy.querySelectorAll('.reversefootnote').forEach(function (backlink) { backlink.remove(); });
+    copy.querySelectorAll('p, li, blockquote, pre, br, td, th').forEach(function (block) { block.after(' '); });
+    var text = normalizeText(copy.textContent);
+    if (!text) return;
+
+    var tooltip = document.createElement('span');
+    tooltip.id = 'footnote-tooltip-' + (index + 1);
+    tooltip.className = 'footnote-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.textContent = text;
+    tooltip.hidden = true;
+    document.body.appendChild(tooltip);
+    var description = reference.getAttribute('aria-describedby');
+    reference.setAttribute('aria-describedby', description ? description + ' ' + tooltip.id : tooltip.id);
+
+    function showFootnote() {
+      if (activeFootnote && activeFootnote.reference === reference) return;
+      hideFootnote();
+      activeFootnote = { reference: reference, tooltip: tooltip };
+      tooltip.hidden = false;
+      positionFootnote();
+    }
+
+    function hideThisFootnote() {
+      if (activeFootnote && activeFootnote.reference === reference) hideFootnote();
+    }
+
+    reference.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'touch') showFootnote();
+    });
+    reference.addEventListener('pointerleave', function (event) {
+      if (!tooltip.contains(event.relatedTarget) && !reference.matches(':focus-visible')) hideThisFootnote();
+    });
+    tooltip.addEventListener('pointerleave', function (event) {
+      if (!reference.contains(event.relatedTarget) && !reference.matches(':focus-visible')) hideThisFootnote();
+    });
+    reference.addEventListener('focus', function () {
+      if (reference.matches(':focus-visible')) showFootnote();
+    });
+    reference.addEventListener('blur', function () {
+      if (!reference.matches(':hover') && !tooltip.matches(':hover')) hideThisFootnote();
+    });
+    reference.addEventListener('click', hideThisFootnote);
+  });
+
+  if (footnoteReferences.length) {
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') hideFootnote();
+    });
+    window.addEventListener('resize', positionFootnote);
+    window.addEventListener('scroll', positionFootnote, true);
+  }
+
   if (!searchToggle || !overlay || !closeButton || !input || !results) return;
 
   function closeSearch() {
@@ -106,7 +202,7 @@
     if (event.target === overlay) closeSearch();
   });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeSearch();
+    if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeSearch();
   });
 
   function renderSearchResults() {
